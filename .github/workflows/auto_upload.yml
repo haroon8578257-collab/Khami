@@ -2,7 +2,7 @@ name: YouTube Auto Robot
 
 on:
   schedule:
-    - cron: '0 * * * *' # Har 1 ghante baad check karega
+    - cron: '0 * * * *' # Har 1 ghante baad
   workflow_dispatch: # Manual button ke liye
 
 jobs:
@@ -21,8 +21,8 @@ jobs:
         
       - name: Run Script
         env:
-          CLIENT_ID: ${{ secrets.CLIENT_ID }}
-          CLIENT_SECRET: ${{ secrets.CLIENT_SECRET }}
-          REFRESH_TOKEN: ${{ secrets.REFRESH_TOKEN }}
+          CLIENT_ID: ${{secrets.CLIENT_ID}}
+          CLIENT_SECRET: ${{secrets.CLIENT_SECRET}}
+          REFRESH_TOKEN: ${{secrets.REFRESH_TOKEN}}
         run: python main.py
         
