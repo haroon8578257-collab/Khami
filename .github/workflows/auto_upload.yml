@@ -2,7 +2,7 @@ name: YouTube Auto Robot
 
 on:
   schedule:
-    - cron: '0 * * * *' # Har 1 ghante baad khud check karega
+    - cron: '0 * * * *' # Har 1 ghante baad check karega
   workflow_dispatch: # Manual button ke liye
 
 jobs:
@@ -10,12 +10,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v3
+      
       - name: Set up Python
         uses: actions/setup-python@v4
         with:
           python-version: '3.9'
+          
       - name: Install Libs
         run: pip install -r requirements.txt
+        
       - name: Run Script
         env:
           CLIENT_ID: ${{ secrets.CLIENT_ID }}
